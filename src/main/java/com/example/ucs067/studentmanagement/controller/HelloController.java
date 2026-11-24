@@ -10,6 +10,7 @@ import com.example.ucs067.studentmanagement.repository.StudentRepository;
 import com.example.ucs067.studentmanagement.repository.CourseRepository;
 
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -123,9 +124,10 @@ public class HelloController {
 
     // POST - add a new student
     @PostMapping("/students")
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@Valid @RequestBody Student student) {
         return studentRepository.save(student);
     }
+
 
 
     // GET student by ID
@@ -141,7 +143,7 @@ public class HelloController {
     @PutMapping("/students/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable int id,
-            @RequestBody Student updatedStudent) {
+            @Valid @RequestBody Student updatedStudent) {
 
 
         return studentRepository.findById(id)

@@ -6,6 +6,12 @@ import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
 
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -18,10 +24,17 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 public class Student {
 
     @Id
+    @Positive(message = "Student ID must be a positive number")
     private int id;
 
+
+    @NotBlank(message = "Student name is required")
     private String name;
+
+    @NotBlank(message = "Student email is required")
+    @Email(message = "Please provide a valid email address")
     private String email;
+
 
     // Default constructor
     public Student() {
