@@ -67,7 +67,7 @@ public class HelloController {
     }
 
 
-
+//git lab 7 push
     @GetMapping("/hello")
     public String hello() {
         return "Hello, Spring Boot!";
