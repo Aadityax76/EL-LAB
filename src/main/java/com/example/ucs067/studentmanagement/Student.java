@@ -7,9 +7,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
 
 
 import jakarta.persistence.Entity;
@@ -24,28 +31,34 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 public class Student {
 
     @Id
-    @Positive(message = "Student ID must be a positive number")
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
 
 
     @NotBlank(message = "Student name is required")
+    @NotBlank
     private String name;
+
 
     @NotBlank(message = "Student email is required")
     @Email(message = "Please provide a valid email address")
+    @NotBlank
+    @Email
     private String email;
+
 
 
     // Default constructor
     public Student() {
     }
 
-    // Parameterized constructor
-    public Student(int id, String name, String email) {
-        this.id = id;
+
+    public Student(String name, String email) {
         this.name = name;
         this.email = email;
     }
+
 
     public int getId() {
         return id;
@@ -81,4 +94,7 @@ public class Student {
     public void setCourses(List<Course> courses) {
         this.courses = courses;
     }
+
+
+
 }

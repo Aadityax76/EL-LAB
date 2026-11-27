@@ -74,14 +74,14 @@ public class HelloController {
     }
 
 
-    @GetMapping("/student")
-    public Student getStudent() {
-        return new Student(
-                1,
-                "Rahul",
-                "rahul@example.com"
-        );
-    }
+//    @GetMapping("/student")
+//    public Student getStudent() {
+//        return new Student(
+//                1,
+//                "Rahul",
+//                "rahul@example.com"
+//        );
+//    }
 
 
     // GET all students
